@@ -9,7 +9,6 @@ public class UserGroup {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
-
     private String username;
     private String userGroup;
 
