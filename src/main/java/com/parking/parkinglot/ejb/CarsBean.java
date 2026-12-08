@@ -116,6 +116,11 @@ public class CarsBean {
         entityManager.persist(photo);
     }
 
+    public long countCars() {
+        LOG.info("countCars");
+        return entityManager.createQuery("SELECT COUNT(c) FROM Car c", Long.class).getSingleResult();
+    }
+
     public CarPhotoDto findPhotoByCarId(Long carId) {
         List<CarPhoto> photos = entityManager
                 .createQuery("SELECT p FROM CarPhoto p where p.car.id = :id", CarPhoto.class)
